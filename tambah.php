@@ -1,4 +1,3 @@
-
 <?php include 'koneksi.php'; ?>
 <!DOCTYPE html>
 <html>
@@ -39,21 +38,26 @@
         $tahun_lulus = $_POST['tahun_lulus'];
         $jurusan = $_POST['jurusan'];
 
-        // 🔍 Cek apakah NIK atau NISN sudah ada
-        $cek = mysqli_query($conn, "SELECT * FROM alumni WHERE nik='$nik' OR nisn='$nisn'");
+        // 🔍 Cek apakah NIK atau NISN sudah ada (gunakan prepared statement)
+        $stmt = $conn->prepare("SELECT * FROM alumni WHERE nik=? OR nisn=?");
+        $stmt->bind_param("ss", $nik, $nisn);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-        if (mysqli_num_rows($cek) > 0) {
+        if ($result->num_rows > 0) {
             echo "<p style='color:red;'>NIK atau NISN sudah digunakan! Silakan periksa kembali.</p>";
         } else {
-            // Jika belum ada, simpan data
-            $sql = "INSERT INTO alumni (nama, nik, nisn, tempat_lahir, tanggal_lahir, alamat, tahun_lulus, jurusan)
-                    VALUES ('$nama', '$nik', '$nisn', '$tempat_lahir', '$tanggal_lahir', '$alamat', '$tahun_lulus', '$jurusan')";
-            if (mysqli_query($conn, $sql)) {
+            // Jika belum ada, simpan data dengan prepared statement
+            $stmt = $conn->prepare("INSERT INTO alumni (nama, nik, nisn, tempat_lahir, tanggal_lahir, alamat, tahun_lulus, jurusan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param("ssssssis", $nama, $nik, $nisn, $tempat_lahir, $tanggal_lahir, $alamat, $tahun_lulus, $jurusan);
+            
+            if ($stmt->execute()) {
                 echo "<p style='color:green;'>✅ Data berhasil disimpan! <a href='index.php'>Kembali</a></p>";
             } else {
-                echo "<p style='color:red;'>Gagal menyimpan data!</p>";
+                echo "<p style='color:red;'>Gagal menyimpan data: " . $stmt->error . "</p>";
             }
         }
+        $stmt->close();
     }
     ?>
 </body>
