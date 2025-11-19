@@ -1,0 +1,165 @@
+/* ================================
+   GLOBAL STYLE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+  padding: 30px;
+}
+
+/* Judul */
+h2 {
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ================================
+   BUTTON TAMBAH DATA
+================================ */
+#tambahdata {
+  display: inline-block;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #b30000, #002b8a);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: 0.3s;
+  margin-bottom: 20px;
+}
+
+#tambahdata:hover {
+  opacity: 0.85;
+}
+
+/* ================================
+   FORM SEARCH
+================================ */
+form input[type="text"],
+form input[type="date"],
+form input[type="number"],
+form textarea,
+form select {
+  padding: 10px;
+  width: 100%;
+  max-width: 350px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+form button {
+  padding: 10px 18px;
+  background: #002b8a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #b30000;
+}
+
+/* ================================
+   TABEL DATA
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+table th {
+  background: linear-gradient(135deg, #b30000, #002b8a);
+  color: white;
+  padding: 12px;
+  font-weight: 500;
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Warna tiap baris */
+table tr:nth-child(even) {
+  background: #f8f8f8;
+}
+
+/* Hover row */
+table tr:hover {
+  background: #e9f0ff;
+}
+
+/* ================================
+   LINK EDIT & HAPUS
+================================ */
+table a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+table a[href*="edit"] {
+  color: #002b8a;
+}
+
+table a[href*="edit"]:hover {
+  text-decoration: underline;
+}
+
+table a[href*="hapus"] {
+  color: #b30000;
+}
+
+table a[href*="hapus"]:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   FORM TAMBAH / EDIT
+================================ */
+form input,
+form textarea,
+form select {
+  background: #fff;
+}
+
+form button[name="submit"],
+form button[name="update"] {
+  background: linear-gradient(135deg, #b30000, #002b8a);
+}
+
+form button[name="submit"]:hover,
+form button[name="update"]:hover {
+  opacity: 0.85;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  table {
+    font-size: 14px;
+  }
+  #tambahdata {
+    display: block;
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+}
